@@ -1,12 +1,22 @@
 class Solution {
 public:
     vector<int> sortedSquares(vector<int>& nums) {
-        //vector<int>ans;
-        int n=nums.size();
-        for(int i=0;i<n;i++){
-            nums[i]=nums[i]*nums[i];
+        vector<int> ans(nums.size());
+        int l = 0;
+        int r = nums.size()-1;
+        int pos = nums.size()-1;
+
+        while( l <= r){
+            if(nums[l]*nums[l] > nums[r]*nums[r]){
+                ans[pos] = nums[l]*nums[l];
+                l++;
+                pos--;
+            } else{
+                ans[pos] = nums[r]*nums[r];
+                r--;
+                pos--;
+            }
         }
-        sort(nums.begin(),nums.end());
-        return nums;
+        return ans;
     }
 };
